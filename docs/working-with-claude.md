@@ -1,0 +1,28 @@
+# Working with Claude: what I learned
+
+Running notes on how I used AI to build this project. In interviews, the question is rarely
+"did you use AI?" It's "how do you use it well, and how do you know when it's wrong?"
+This file is my answer.
+
+## My workflow
+1. Write a short spec or issue first (what, why, acceptance criteria).
+2. Ask Claude Code for a plan and review the plan before any code is written.
+3. Let it implement on a branch; review the diff like a PR from a teammate.
+4. Run tests and try it by hand; push back on anything I can't explain.
+5. Update the docs (ADR / build log) as part of done.
+
+## Prompts and patterns that worked
+| Date | Situation | What I asked | Why it worked |
+|---|---|---|---|
+| | | | |
+
+## Times Claude was wrong (and how I caught it)
+| Date | What it did | How I noticed | Fix |
+|---|---|---|---|
+| | | | |
+
+## Things I chose to write myself (and why)
+-
+
+## How my approach changed over 8 weeks
+_Fill in at the end._
