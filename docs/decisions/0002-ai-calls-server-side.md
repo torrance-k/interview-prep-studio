@@ -1,6 +1,6 @@
 # ADR-0002: All AI calls go through the server
 
-- **Status:** Proposed
+- **Status:** Accepted (2026-12-18)
 - **Date:** 2026-12-18
 
 ## Context

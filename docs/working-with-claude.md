@@ -14,7 +14,7 @@ This file is my answer.
 ## Prompts and patterns that worked
 | Date | Situation | What I asked | Why it worked |
 |---|---|---|---|
-| | | | |
+| 2026-12-18 | Claude's answers were long and turned my questions into proposed changes | Answer questions without suggesting changes, and keep replies bite-size | Easier to learn one step at a time without getting lost |
 
 ## Times Claude was wrong (and how I caught it)
 | Date | What it did | How I noticed | Fix |
