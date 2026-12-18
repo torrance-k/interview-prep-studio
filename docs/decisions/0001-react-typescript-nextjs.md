@@ -1,6 +1,6 @@
 # ADR-0001: React + TypeScript on Next.js
 
-- **Status:** Proposed (accept after reviewing it yourself)
+- **Status:** Accepted (2026-12-18)
 - **Date:** 2026-12-18
 
 ## Context
