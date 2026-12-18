@@ -41,6 +41,22 @@ first-class deliverable, not an afterthought.
 - Testing: Vitest + React Testing Library, Playwright for end-to-end
 - Deploy: Vercel
 
+### Next.js 16 rules (verified against `node_modules/next/dist/docs/`, v16.5.3)
+Most training data and tutorials describe Next 14/15. These are the changes most likely to matter here:
+- **Caching:** Cache Components is on. Data is dynamic by default; cache with `"use cache"` +
+  `cacheLife` / `cacheTag`. Do NOT use route segment configs (`export const dynamic`, `revalidate`,
+  `fetchCache`) or a `runtime` export.
+- **Request APIs are async only:** `await cookies()`, `await headers()`, `await params`,
+  `await searchParams`. Synchronous access was removed in 16.
+- **`middleware.ts` is now `proxy.ts`** (export a `proxy` function). Relevant for rate limiting (Weeks 6–7).
+- **`next lint` is removed:** lint runs through ESLint directly (`npm run lint`).
+- When unsure about any Next.js API, read the matching file in `node_modules/next/dist/docs/` and
+  say which doc you checked.
+- **On upgrading Next:** read `docs/app/guides/upgrading/` (in that folder) for the new version and
+  update this section. Next's auto-generated `AGENTS.md` is disabled (`agentRules: false` in
+  `next.config.ts`), so this list
+  does not update itself.
+
 ## Conventions
 - `src/app/` routes, `src/components/` UI, `src/lib/` pure logic, `src/server/` server-only code
 - Interviewer prompts live in `src/server/prompts/` as versioned TypeScript files, never inline strings
