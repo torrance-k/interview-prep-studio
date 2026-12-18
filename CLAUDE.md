@@ -31,7 +31,9 @@ first-class deliverable, not an afterthought.
 7. **Flag uncertainty.** If you're unsure about an API or library version, say so instead of guessing.
 
 ## Tech stack
-- Next.js (App Router) + React + TypeScript (strict mode)
+- Next.js 16 (App Router) + React + TypeScript (strict mode), with Cache Components and
+  Partial Prefetching on (see ADR-0001). Next 16 differs from most training data and tutorials:
+  read the matching guide in `node_modules/next/dist/docs/` before writing Next.js code.
 - Tailwind CSS for styling
 - Anthropic TypeScript SDK, called ONLY from server code (route handlers / server actions)
 - CodeMirror 6 for the in-browser code editor; user code runs in a Web Worker for isolation
@@ -47,8 +49,11 @@ first-class deliverable, not an afterthought.
 - Conventional commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`
 - Accessibility is required: keyboard navigation, labels, focus management.
 
-## Commands (fill in once scaffolded)
-- `npm run dev` — local dev server
-- `npm test` — unit tests
-- `npm run test:e2e` — Playwright
-- `npm run lint` / `npm run typecheck`
+## Commands
+Node: current LTS via nvm (`nvm use --lts`).
+- `npm run dev` — local dev server (http://localhost:3000)
+- `npm run build` — production build
+- `npm run lint` — ESLint (`eslint-config-next`)
+- `npm run typecheck` — `next typegen && tsc --noEmit` (typegen creates Next's route types,
+  e.g. `LayoutProps`, so this works on a clean checkout)
+- Not set up yet (next PR): `npm test` (Vitest), `npm run test:e2e` (Playwright)

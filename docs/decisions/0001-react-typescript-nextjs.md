@@ -16,6 +16,12 @@ matches what job postings ask for.
 ## Decision
 Next.js App Router with React and strict TypeScript.
 
+**Addendum (scaffold, 2026-12-18):** Next.js 16.5's template turns on `cacheComponents` and
+`partialPrefetching`. I kept both on. With them, data is dynamic by default and caching is opt-in
+via `"use cache"`; Next's docs say both become the default for every app in the next major
+release, so turning them off would only defer a migration. Trade-off: the newer caching model is
+less covered by tutorials, so the docs bundled in `node_modules/next/dist/docs/` are the reference.
+
 ## Consequences
 - + One codebase for UI and API; easy deploy; server components are worth knowing for interviews.
 - − Server/client component boundaries and caching rules have a learning curve. Document them as I hit them.
