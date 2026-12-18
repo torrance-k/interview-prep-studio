@@ -8,3 +8,13 @@ coverage/
 playwright-report/
 test-results/
 .DS_Store
+
+# next.js / typescript build artifacts
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
