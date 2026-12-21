@@ -19,7 +19,7 @@ This file is my answer.
 ## Times Claude was wrong (and how I caught it)
 | Date | What it did | How I noticed | Fix |
 |---|---|---|---|
-| | | | |
+| 2026-12-21 | In a throttle (closure) exercise in Claude Chat, its expected output said a second call would print again, but that call was inside the cooldown window, so it shouldn't. It told me my correct code was right even though the output didn't match what it had predicted. | I ran the code myself instead of trusting the explanation. It printed only once. | Pointed out the mismatch and Claude corrected the expected output. Lesson: run the code, and check that the test or expected result is itself right. A wrong expectation can make code look like it passes. |
 
 ## Things I chose to write myself (and why)
 -
