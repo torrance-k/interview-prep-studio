@@ -28,7 +28,10 @@ first-class deliverable, not an afterthought.
    - End of a work session → append to the current week's file in `docs/build-log/`.
    - Anything notable about how we collaborated (a prompt that worked, a mistake you made that I
      caught) → note it in `docs/working-with-claude.md`.
-7. **Flag uncertainty.** If you're unsure about an API or library version, say so instead of guessing.
+7. **Verify, then flag uncertainty.** Run any code example or test before presenting it, and state
+   the exact expected output; comments like `// prints again` must match what the code actually
+   does. If you can't verify something (or are unsure about an API or library version), say so up
+   front instead of guessing.
 
 ## Tech stack
 - Next.js 16 (App Router) + React + TypeScript (strict mode), with Cache Components and
