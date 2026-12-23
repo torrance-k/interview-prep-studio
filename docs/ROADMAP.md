@@ -42,6 +42,7 @@ Holiday weeks (W1–W2) are lighter. That's fine, just keep the streak going.
 **Build**
 - Rubric grading with structured JSON output + Zod validation
 - Move from localStorage → Postgres + Drizzle (write ADR on why/when)
+- Save `promptVersion` (e.g. `coding.v1`) with each session, so every session traces to the exact prompt it used
 - Progress page + spaced-repetition review queue
 **Study**
 - **Frontend system design framework** (RADIO: Requirements, Architecture, Data model, Interface/API, Optimizations)
