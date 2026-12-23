@@ -33,5 +33,12 @@ wrote `debounce` and `throttle` myself, fixing bugs from hints:
   macrotasks), debounce vs throttle, `.cancel()` for React unmount cleanup.
 - Weak spots: event loop order (got it wrong cold), closure vocabulary.
 
+**Wed (coding practice, ~1.5h):**
+- Promises: learned the executor runs synchronously, `.then` gets what `resolve`/the previous `.then` returned, a settled promise ignores later resolve/reject.
+- Implemented `Promise.all` (fixed the empty-array edge case myself), learned `all` vs `allSettled`.
+- Implemented an `EventEmitter` (observer pattern). Bugs I fixed: `.pop()` ignores its argument; `.filter()` returns a new array.
+- Weak spots: promise execution order, mutating vs non-mutating array methods.
+- Next: `once()` stretch drill (unfinished).
+
 ## Next
 - ~~Tue: build the route from issue #6 with Claude Code (plan first, then branch + PR).~~ Done: PR #8.
