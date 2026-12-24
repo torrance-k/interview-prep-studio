@@ -75,4 +75,6 @@ Node: current LTS via nvm (`nvm use --lts`).
 - `npm run lint` — ESLint (`eslint-config-next`)
 - `npm run typecheck` — `next typegen && tsc --noEmit` (typegen creates Next's route types,
   e.g. `LayoutProps`, so this works on a clean checkout)
-- Not set up yet (next PR): `npm test` (Vitest), `npm run test:e2e` (Playwright)
+- `npm test` — Vitest unit tests (`vitest run`). Files that need a browser-like DOM start with
+  `// @vitest-environment jsdom`; the rest run in plain Node.
+- Not set up yet (own PR later): `npm run test:e2e` (Playwright)
