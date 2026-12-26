@@ -40,5 +40,10 @@ wrote `debounce` and `throttle` myself, fixing bugs from hints:
 - Weak spots: promise execution order, mutating vs non-mutating array methods.
 - Next: `once()` stretch drill (unfinished).
 
+**Sat:** First full system design (autocomplete search) using RADIO. Learned: min query length,
+debounce placement, state as its own layer, stale-response guard via echoed query, caching,
+layout shift from images, ARIA combobox. Tried VoiceOver: accessibility is not optional.
+Weak spots: forgot the State layer and the stale-response check in my recall summary.
+
 ## Next
 - ~~Tue: build the route from issue #6 with Claude Code (plan first, then branch + PR).~~ Done: PR #8.
