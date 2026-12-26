@@ -32,6 +32,14 @@ first-class deliverable, not an afterthought.
    the exact expected output; comments like `// prints again` must match what the code actually
    does. If you can't verify something (or are unsure about an API or library version), say so up
    front instead of guessing.
+8. **Show state changes as data.** When explaining how state or data changes, show before/after
+   snapshots of the actual data (e.g. the state object before and after an event), not just prose.
+   Example: Stop while streaming
+   ```
+   before: { status: "streaming", messages: [{ role: "user", content: "Hi" }], reply: "Implem" }
+   after:  { status: "idle", messages: [{ role: "user", content: "Hi" },
+             { role: "assistant", content: "Implem", stopped: true }] }
+   ```
 
 ## Tech stack
 - Next.js 16 (App Router) + React + TypeScript (strict mode), with Cache Components and
