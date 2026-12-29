@@ -29,7 +29,11 @@ export function MessageInput({ busy, onSend, onStop, textareaRef }: Props) {
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     // Enter sends; Shift+Enter falls through to the default (a new line).
     // While composing with an IME (e.g. Japanese), Enter picks the characters, so it must not send.
-    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    // Safari ends the composition before that Enter's keydown, so `isComposing` is already false;
+    // keyCode 229 ("handled by the IME") still marks it. keyCode is deprecated, but it's the
+    // only signal Safari gives here (seen in manual testing).
+    const composing = event.nativeEvent.isComposing || event.keyCode === 229;
+    if (event.key !== "Enter" || event.shiftKey || composing) return;
     event.preventDefault();
     trySend();
   }

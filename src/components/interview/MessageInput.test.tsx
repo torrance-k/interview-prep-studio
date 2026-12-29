@@ -44,6 +44,16 @@ describe("MessageInput", () => {
     expect(textarea.value).toBe("にほん");
   });
 
+  it("Safari: the Enter that confirms IME text doesn't send (keyCode 229, isComposing false)", () => {
+    const { onSend, textarea } = setup();
+    fireEvent.change(textarea, { target: { value: "にほん" } });
+
+    fireEvent.keyDown(textarea, { key: "Enter", keyCode: 229, isComposing: false });
+
+    expect(onSend).not.toHaveBeenCalled();
+    expect(textarea.value).toBe("にほん");
+  });
+
   it("the Send button sends too", async () => {
     const { onSend, user, textarea } = setup();
 
