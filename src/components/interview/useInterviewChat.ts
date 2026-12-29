@@ -52,13 +52,15 @@ export function useInterviewChat() {
   /**
    * Runs an event through the reducer here first: if it leads to "waiting", that's
    * the request to send. One rule source, no duplicated "can I send?" logic.
+   * Returns whether the event was accepted, so the input knows when to clear its draft.
    */
   const startIfWaiting = useCallback(
-    (event: ChatEvent) => {
+    (event: ChatEvent): boolean => {
       const next = chatReducer(state, event);
-      if (next === state) return; // the reducer ignored it (e.g. Send while busy)
+      if (next === state) return false; // the reducer ignored it (e.g. Send while busy)
       dispatch(event);
       if (next.status === "waiting") void request(next.messages);
+      return true;
     },
     [state, request],
   );
