@@ -57,6 +57,18 @@ describe("useInterviewChat", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("send returns whether the message was accepted", () => {
+    fetchMock.mockReturnValue(new Promise(() => {})); // never answers
+    const { result } = renderHook(() => useInterviewChat());
+
+    const accepted: boolean[] = [];
+    act(() => void accepted.push(result.current.send("   "))); // empty: rejected
+    act(() => void accepted.push(result.current.send("Hi"))); // idle: accepted
+    act(() => void accepted.push(result.current.send("Hello again"))); // busy: rejected
+
+    expect(accepted).toEqual([false, true, false]);
+  });
+
   it.each([
     [400, "bad-request"],
     [500, "unavailable"],
