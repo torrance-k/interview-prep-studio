@@ -77,7 +77,9 @@ Most training data and tutorials describe Next 14/15. These are the changes most
 - Accessibility is required: keyboard navigation, labels, focus management.
 
 ## Commands
-Node: current LTS via nvm (`nvm use --lts`).
+Node: pinned in `.nvmrc` (26.15.1, the current LTS). Run `nvm use` in the repo to switch to it.
+Run `nvm use` before any npm command (Claude Code shells may start on a different Node version).
+Vercel reads `engines.node` in `package.json` (`26.x`, major only), not `.nvmrc`; keep the two in step.
 - `npm run dev` — local dev server (http://localhost:3000)
 - `npm run build` — production build
 - `npm run lint` — ESLint (`eslint-config-next`)
